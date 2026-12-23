@@ -1,0 +1,19 @@
+# /etc/systemd/system/stipple.service  –  starts the booth automatically at power-on.
+# install.sh copies this file there and enables it (systemctl enable stipple).
+# Live log:  journalctl -u stipple -f
+[Unit]
+Description=Stipple photo booth
+After=network.target
+
+[Service]
+# root is needed by the SK6812 LED driver (it uses the Pi's DMA hardware)
+User=root
+WorkingDirectory=/home/mark/stipple-firmware
+ExecStart=/home/mark/stipple-firmware/venv/bin/python /home/mark/stipple-firmware/main.py
+# crashed? -> start again after 3 s. While it's down, R6/R10 (100k pull-downs)
+# keep the LED and printer branches on the PCB OFF.
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,28 @@
+# Python bytecode (__pycache__/*.cpython-314.pyc at the repo root)
+__pycache__/
+*.py[cod]
+
+# virtualenv created by install.sh
+venv/
+
+# local Windows-only Pillow install used by windows_print_test.py
+.winlib/
+
+# session photos and print jobs written at runtime (storage.py, printer.py, main.py --hwtest)
+captures/
+
+# per-device list of handed-out photo codes (codes.py)
+used_codes.txt
+
+# local secrets, if ever used
+.env
+
+# handover PDF: kept out of git; its content lives in docs/handover.md
+Stipple_firmware_handover.pdf
+
+# images and generated outputs (test photo, dither experiments, Windows print tool output)
+michael.jpg
+dither_*.png
+*_comparison.png
+windows_print_*.png
+windows_print_*.bin
